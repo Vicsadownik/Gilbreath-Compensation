@@ -1,0 +1,4 @@
+#define main minimal_main
+#include "minimal.cpp"
+#undef main
+int main(){State full,shorter;shorter.cap=512;vector<int> ref;const int L=100000;vector<bool> prime(L+1,true);prime[0]=prime[1]=false;for(int p=2;p<=L/p;p++)if(prime[p])for(int j=p*p;j<=L;j+=p)prime[j]=false;int last=3;for(int q=5;q<=L;q+=2)if(prime[q]){int x=(q-last)/2;for(auto &a:ref){int old=a;a=x;x=abs(x-old);}ref.push_back(x);full.step(q);shorter.step(q);U sum=0,prefix=0;for(size_t i=0;i<ref.size();i++){if(full.get(i)!=ref[i])return 1;sum+=ref[i];if(i<shorter.stored()){if(shorter.get(i)!=ref[i])return 2;prefix+=ref[i];}else if(ref[i]>1)return 3;}if(sum!=full.S||prefix!=shorter.S)return 4;last=q;}cout<<"All "<<ref.size()<<" transitions: every full element and every retained prefix element match independent scalar recurrence; all omitted elements binary.\n";}

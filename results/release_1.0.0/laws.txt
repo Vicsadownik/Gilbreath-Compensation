@@ -1,0 +1,1 @@
+3906 arbitrary rows; 52734 input cases; 1227 consecutive-prime transitions; zero discrepancies.

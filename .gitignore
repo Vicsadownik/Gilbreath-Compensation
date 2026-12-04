@@ -1,0 +1,12 @@
+/run/
+/minimal
+/verify
+__pycache__/
+*.aux
+*.log
+*.out
+
+/latest.gil
+*.tmp
+*.fls
+*.fdb_latexmk

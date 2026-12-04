@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype,float,hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newcommand{\C}{\mathcal C}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\title{Gilbreath's Conjecture:\\ The Direct and Inverse Laws of Diagonal Compensation}
+\author{VIC\,\textperiodcentered\,TORI Research\\\small \url{https://vic-tori.ai/}\\\small VIKTOR --- Human Researcher; TORI --- AI Research Collaborator}
+\date{4 December 2026 --- Version 1.0.0}
+\begin{document}
+\begin{titlepage}\centering\vspace*{\fill}
+\includegraphics[width=\textwidth,height=.91\textheight,keepaspectratio]{../assets/cover.png}
+\vspace*{\fill}\end{titlepage}
+\maketitle
+\begin{abstract}
+We establish two exact laws for iterated absolute differences along a finite right diagonal. The direct law expresses the final residual using only the diagonal sum and the incoming value. A suffix coverage condition is necessary and sufficient for this identity to hold for every nonnegative integer input. Under that condition, the inverse law gives a sharp threshold on the change of a diagonal resource, separating preservation of the leading unit from failure. The condition is computationally certified for consecutive-prime diagonals through a prime-value limit of $10^9$ by an exact prefix certificate; complete diagonals and actual residuals are independently computed through $3\cdot10^7$. The universal prime-specific coverage assertion remains open. The discovery process was assisted by Active Graph (AG), an experimental cognitive system developed within VIC\,\textperiodcentered\,TORI Research; the proofs and verification do not require AG.
+\end{abstract}
+\section{Setting and scope}
+Gilbreath's conjecture asserts that the successive rows of absolute differences of the prime sequence begin with one. Odlyzko's computation reached a prime-value bound of $10^{13}$ \cite{odlyzko}; subsequent numerical work and a random-model analysis \cite{colonna,chase} address the conjecture by other means. Our purpose is not to extend the world verification record, but to characterize an exact compensation mechanism on the right diagonal.
+
+Let $p_0=3,p_1=5,\ldots$ be consecutive odd primes. The normalized right diagonal at $p_n$ consists of the rightmost values of difference orders $1,\ldots,n$ for the odd-prime list, divided by two. At $p_0$ it is empty. Write $r=(r_1,\ldots,r_n)\in\N^n$ and $S=\sum_{i=1}^n r_i$. For an arbitrary integer input $k\ge0$ define
+\begin{equation}x_0=k,\qquad x_i=|x_{i-1}-r_i|,\quad T_k(r)=(x_0,\ldots,x_n),\quad F_r(k)=x_n.\end{equation}
+For the prime transition $k=(p_{n+1}-p_n)/2$, this is exactly the right-diagonal update. If the preceding leading value of the full triangle (starting at 2) is one, the next is $|1-2F_r(k)|$. Thus preservation is equivalent to $F_r(k)\in\{0,1\}$.
+\section{The direct compensation law}
+\begin{theorem}[Full coverage]\label{thm:direct} For a finite nonnegative integer sequence $r$, the identity
+\begin{equation}\boxed{F_r(k)=\max\{k-S,(k+S)\bmod 2\}}\qquad(k\in\N)\end{equation}
+holds for every $k$ if and only if
+\begin{equation}\boxed{\C(r):\quad r_i\le1+\sum_{j=i+1}^n r_j\quad(1\le i\le n).}\end{equation}
+\end{theorem}
+\begin{proof} The empty sequence has $F(k)=k$. For sufficiency, let $a=r_1$ and let $T$ be the sum of the tail. By induction on its length,
+\[F_r(k)=\max\{|k-a|-T,(k+a+T)\bmod2\}.\]
+If $k\ge a$, the first term is $k-S$. If $k<a$, it is $a-k-T\le1$ and has the same parity as the second term, so it cannot exceed that residue. Also $k-S\le0$. This proves the identity. For necessity, assume the identity for every $k$ and substitute $k=a+y$, $y\ge0$. This gives the same identity for the tail for every $y$, so induction yields coverage there. At $k=0$ the assumed identity yields a value at most one. If $a>T+1$, the tail identity at $y=a$ instead yields at least two, a contradiction. Thus the first inequality also holds.
+\end{proof}
+\begin{corollary} Under $\C(r)$, $F_r(k)\le1$ if and only if $k\le S+1$. The successful nonnegative inputs form the complete interval $\{0,\ldots,S+1\}$; conversely this interval property implies $\C(r)$.
+\end{corollary}
+\begin{proof} The forward implication is immediate. For any $r$, all inputs $k\ge S$ undergo ordinary subtraction and give $F_r(k)=k-S$. For successful inputs, parity gives $F_r(k)=(k+S)\bmod2$. Hence the complete interval property gives the direct identity for all inputs, and Theorem~\ref{thm:direct} applies.\end{proof}
+The coverage condition also means that every suffix admits every integer subset sum from zero to its total: adjoining an element $a$ to a tail whose sums fill $[0,T]$ joins the intervals $[0,T]$ and $[a,a+T]$ without integer gaps precisely when $a\le T+1$. The converse follows by induction on suffix length. This is a structural interpretation, not a prime-specific proof.
+\section{The inverse compensation law}
+Define $K=1+S$, $K'=1+\sum_{i=0}^n x_i$, $\Delta K=K'-K$, and $W=\sum_{i=1}^n(i-1)r_i$.
+\begin{theorem}[Sharp inverse threshold]\label{thm:inverse} If $\C(r)$ holds, then
+\begin{equation}\boxed{F_r(k)\ge2\quad\Longleftrightarrow\quad\Delta K\ge2(n+1)+W.}\end{equation}
+The minimum resource increment among failing inputs is $2(n+1)+W$, attained at $k=S+2$. Every successful input satisfies $\Delta K\le n+1+W$.
+\end{theorem}
+\begin{proof} By Theorem~\ref{thm:direct}, failure means $k\ge S+2$. All steps are then ordinary subtraction, so $x_i=k-\sum_{j=1}^i r_j$. Summing and subtracting $S$ gives $\Delta K=(n+1)(k-S)+W$, with minimum at $k=S+2$.
+
+For success, $x_0=k\le S+1$. If $x_{i-1}\le1+r_i+\sum_{j>i}r_j$, then $|x_{i-1}-r_i|\le1+\sum_{j>i}r_j$, using $\C(r)$ when the difference is negative. By induction this holds at every position. Summing these bounds including $x_0$ and subtracting $S$ gives $\Delta K\le n+1+W$. Thus success and failure are strictly separated by the stated threshold.
+\end{proof}
+\noindent Both laws are statements for arbitrary finite integer diagonals under a common condition. The inverse theorem is not a separately established infinite-prime proof. For non-increasing resource transitions, the direct law also shows success since $k\le\sum x_i\le S$.
+\section{Exact finite certification}
+The scalar and packed SIMD implementations generate consecutive primes by sieving and update diagonals by the original recurrence, not by the compensation formula. The full mode computes all elements and tests coverage and the observed terminal residual. The prefix mode has a different purpose: certify coverage without computing the long binary tail.
+\begin{lemma}[Prefix certificate] Suppose the previous diagonal has an exact retained prefix and every omitted element is binary. Compute the next retained prefix by the original recurrence. If the state at the old prefix cutoff is binary, every subsequent state is binary. If each retained element $v_i>1$ satisfies $v_i\le1+\sum_{j>i,\ j\text{ retained}}v_j$, then the entire new diagonal satisfies $\C$.\end{lemma}
+\begin{proof} The absolute difference of two binary values is binary, proving the omitted-tail assertion inductively. Each retained nonbinary element has enough retained suffix resource, hence also enough full suffix resource. Every binary element satisfies the coverage inequality automatically. When the complete diagonal is retained, the final state is computed exactly and checked.\end{proof}
+The empty base diagonal is certified. The implementation also checks $k\le P+1$, where $P$ is the previous retained sum, so $k\le S+1$. The final residual is checked when explicitly available; otherwise its binarity follows from the invariant. A failed sufficient certificate causes the program to stop rather than assert a mathematical failure. The 512-element cap is not assumed to suffice indefinitely.
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Mode & Prime limit & Transitions & Archived time (s)\\\midrule
+Scalar full & 5,000,000 & 348,511 & 67.927\\
+SIMD full & 30,000,000 & 1,857,857 & 15.931\\
+Prefix 512 & 1,000,000,000 & 50,847,532 & 16.952\\\bottomrule
+\end{tabular}\caption{Archived runs: no failure or uncertified transition. Counts exclude the empty initial diagonal; times are single-run observations, not controlled benchmarks.}\end{table}
+The full run through $3\cdot10^7$ covers 1,857,858 diagonals including the empty one. The archived sum of $S+1$ across those diagonals is 863,017,014,595. This counts the finite pairs $(r,k)$ with $0\le k\le S$, covered by the theorem, not individually executed. 
+
+The prefix run through $10^9$ ends at prime 999,999,937, with 50,847,533 diagonals including the empty one. It certifies the full structural condition for each diagonal, not an exact full sum or an independently measured inverse threshold for every transition. The two laws therefore apply mathematically to each certified diagonal for every hypothetical input.
+
+Fresh runs of the supplied implementation from the empty diagonal reproduced the 30M and 1B final checkpoints byte for byte. An independent scalar comparison through 100,000 matched every full and retained element, and confirmed every omitted element was binary. Source, commands, output, and original archives are supplied. A separate small exhaustive test exercises both laws on arbitrary nonnegative integer sequences and real prime transitions.
+\section{Discovery and human--AI interaction}
+Active Graph (AG) is an experimental cognitive system developed within VIC\,\textperiodcentered\,TORI Research to support the discovery of patterns, relationships and new cognitive capabilities \cite{ag}. The project used Gilbreath's conjecture as a concrete test of collaborative inquiry. The human researcher proposed restricting formula discovery to ten diagonals, freezing the candidate and then testing it independently before proving it. The historical protocol records AG-assisted identification of a weighted sum for the inverse question and a sum for the direct question. The mathematical framing, parity term, maximum structure and proofs arose in the collaboration between Viktor, the human researcher, and TORI, the AI research collaborator. These are bounded candidate-function discoveries, not autonomous mathematical proofs. The original article reports 195 and 13 candidate compositions for the inverse and direct search respectively, and 55 and 54 holdout evaluations without discrepancy. The discovery logs were not independently rerun for this release; the proofs and numerical verification do not depend on these counts. No internal AG architecture or code is disclosed.
+\section{Relation to the conjecture and prior work}
+OEIS A330026 \cite{oeis} concerns successful extensions of a prime prefix and a bound involving their number. Our direct theorem explains why a contiguous interval of successful normalized inputs is exactly equivalent to suffix coverage. The deterministic obstruction analysis of Chase, Hunter and Tao \cite{chase}, under its own assumptions, and Granville's related study \cite{granville} provide further context. No claim of priority or exhaustive literature coverage is made here.
+
+The structural assertion that $\C(r_n)$ holds for every prime-generated diagonal would imply Gilbreath's conjecture: the last element of each such diagonal is at most one, and induction starts with the leading difference $3-2=1$. The converse is not established; indeed arbitrary diagonals can preserve a unit without satisfying full coverage. The remaining universal prime-specific assertion is not a consequence of the finite experiments. We distinguish the proved conditional compensation mechanism from the unresolved unrestricted conjecture.
+\section*{Contribution and disclosure}
+VIC\,\textperiodcentered\,TORI is the research project. The human researcher is responsible for the final manuscript; TORI, the project-designated AI research collaborator based on OpenAI language models, contributed mathematical analysis, proof development and manuscript preparation. AG assisted candidate-function discovery as described above. VIKTOR is the responsible human researcher; TORI and Active Graph are credited for their research contributions, not as human authors. The approved visual cover is an artistic illustration inspired by Bruegel's Tower of Babel, not mathematical evidence.
+\begin{thebibliography}{9}\small
+\bibitem{ag} VIC\,\textperiodcentered\,TORI Research, Active Graph (AG), project-developed experimental cognitive system. Official project website: \url{https://vic-tori.ai/}.
+\bibitem{odlyzko} A. M. Odlyzko, Iterated absolute values of differences of consecutive primes, \emph{Mathematics of Computation} 61 (1993), 373--380.
+\bibitem{oeis} OEIS Foundation, Sequence A330026, \url{https://oeis.org/A330026}.
+\bibitem{chase} Z. Chase, Z. Hunter and T. Tao, Gilbreath's conjecture: a Cram\'er random model and a deterministic analysis, arXiv:2607.08712 (2026), \url{https://arxiv.org/abs/2607.08712}.
+\bibitem{granville} V. Granville, Piercing Gilbreath's Conjecture: From Deep Number Theory Insights to Fintech and Cybersecurity, arXiv:2607.04166 (2026), \url{https://arxiv.org/abs/2607.04166}.
+\bibitem{colonna} J.-F. Colonna, Proth--Gilbreath Conjecture, numerical verification, \url{https://www.lactamme.polytechnique.fr/descripteurs/Proth_Gilbreath_Conjecture.01.Ang.html}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1 @@
+All 9590 transitions: every full element and every retained prefix element match independent scalar recurrence; all omitted elements binary.
